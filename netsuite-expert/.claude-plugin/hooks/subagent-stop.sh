@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Hook: SubagentStop
+# Validates subagent output against SAFE Guide v2026.1 before the main session
+# accepts it.
+
+echo ""
+echo "🔍 SUBAGENT OUTPUT VALIDATION"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+echo "Before accepting this subagent output, verify:"
+echo ""
+echo "1. SAFE GUIDE COMPLIANCE"
+echo "   □ No record.save() or submitFields() in afterSubmit"
+echo "   □ @NApiVersion 2.1 on all scripts"
+echo "   □ Script type is minimum privilege"
+echo "   □ No SELECT * in SuiteQL queries"
+echo ""
+echo "2. GOVERNANCE"
+echo "   □ Total consumption is within 80% of limit"
+echo "   □ SuiteQL used where N/search was not required"
+echo "   □ Governance annotations (// ⚡ ~X units) present"
+echo ""
+echo "3. ERROR HANDLING"
+echo "   □ try/catch in all entry point functions"
+echo "   □ log.error() calls (not console.log)"
+echo "   □ Meaningful error messages"
+echo ""
+echo "4. FILE NAMING"
+echo "   □ Correct prefix (ue_, cs_, sl_, rl_, mr_, ss_, wa_, lib_)"
+echo "   □ Custom field IDs use correct prefix"
+echo "   □ Script IDs use customscript_ prefix"
+echo ""
+echo "5. TESTS"
+echo "   □ Jest tests exist and pass"
+echo "   □ N/* modules are mocked (not real API calls)"
+echo "   □ Coverage ≥ 80% lines"
+echo ""
+echo "If ANY item fails → reject the subagent output and request corrections."
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+
+exit 0
