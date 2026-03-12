@@ -1,0 +1,296 @@
+{
+  "name": "netsuite-expert",
+  "version": "2.1.0",
+  "description": "NetSuite Expert Plugin v2.1 — Complete NetSuite SuiteScript development team with 14 agents, 24 skills, 5 slash commands, and 5 automated hooks. Based on the SAFE Guide v2026.1.",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "skills": [
+    {
+      "name": "using-netsuite-expert",
+      "description": "Meta-skill injected at session start. Defines all available skills, agents, and the decision flow for the NetSuite Expert plugin.",
+      "prompt": "skills/using-netsuite-expert.md"
+    },
+    {
+      "name": "netsuite-brainstorming",
+      "description": "Socratic design session. Claude asks intelligent questions BEFORE proposing any solution. HARD GATE: no code in this phase.",
+      "prompt": "skills/netsuite-brainstorming.md"
+    },
+    {
+      "name": "writing-plans",
+      "description": "Transforms an approved design into bite-sized implementation tasks with governance estimates and deployment XML per task.",
+      "prompt": "skills/writing-plans.md"
+    },
+    {
+      "name": "executing-plans",
+      "description": "Implements the approved plan task-by-task in batches of 3 with user checkpoints.",
+      "prompt": "skills/executing-plans.md"
+    },
+    {
+      "name": "subagent-driven-development",
+      "description": "Dispatches independent tasks to fresh subagents with mandatory 2-stage review (spec-reviewer + quality-reviewer).",
+      "prompt": "skills/subagent-driven-development.md"
+    },
+    {
+      "name": "netsuite-tdd",
+      "description": "Test-Driven Development for SuiteScript. Red-Green-Refactor cycle with Jest mocks for all N/* modules.",
+      "prompt": "skills/netsuite-tdd.md"
+    },
+    {
+      "name": "verification-before-deploy",
+      "description": "7-point deployment readiness checklist with real evidence. IRON LAW: Claude cannot say 'done' without running this.",
+      "prompt": "skills/verification-before-deploy.md"
+    },
+    {
+      "name": "finishing-deployment",
+      "description": "Post-verification deployment options: Sandbox, Production, SDF package, or discard.",
+      "prompt": "skills/finishing-deployment.md"
+    },
+    {
+      "name": "requesting-code-review",
+      "description": "Structured code review request with governance context. Dispatches reviewer subagents automatically.",
+      "prompt": "skills/requesting-code-review.md"
+    },
+    {
+      "name": "receiving-code-review",
+      "description": "Handles incoming code review feedback. Prevents performative responses. Technically verifies feedback before implementing.",
+      "prompt": "skills/receiving-code-review.md"
+    },
+    {
+      "name": "systematic-debugging",
+      "description": "4-phase debugging methodology: Root Cause → Pattern Analysis → Hypothesis → Implementation.",
+      "prompt": "skills/systematic-debugging.md"
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "description": "Dispatches multiple independent tasks to parallel agents. Includes conflict detection for NetSuite deployments.",
+      "prompt": "skills/dispatching-parallel-agents.md"
+    },
+    {
+      "name": "writing-skills",
+      "description": "Guide for creating new skills for this plugin. Includes NetSuite-specific skill template and testing checklist.",
+      "prompt": "skills/writing-skills.md"
+    },
+    {
+      "name": "create-script",
+      "description": "Generates any SuiteScript 2.1 script type: User Event, RESTlet, Map/Reduce, Suitelet, Client Script, Scheduled, etc.",
+      "prompt": "skills/create-script.md"
+    },
+    {
+      "name": "create-search",
+      "description": "Creates Saved Searches and SuiteQL queries with field validation before use.",
+      "prompt": "skills/create-search.md"
+    },
+    {
+      "name": "create-pdf",
+      "description": "Creates Advanced PDF/HTML templates for NetSuite documents.",
+      "prompt": "skills/create-pdf.md"
+    },
+    {
+      "name": "create-integration",
+      "description": "Creates complete integrations: RESTlet + external client + OAuth + error handling.",
+      "prompt": "skills/create-integration.md"
+    },
+    {
+      "name": "create-record-xml",
+      "description": "Creates custom record XML definitions for SDF deployment.",
+      "prompt": "skills/create-record-xml.md"
+    },
+    {
+      "name": "create-suiteapp",
+      "description": "Creates complete SuiteApp packages with manifest, deploy configuration, and full project structure.",
+      "prompt": "skills/create-suiteapp.md"
+    },
+    {
+      "name": "fix-problem",
+      "description": "Surgical fixes with minimum blast radius. Analyzes root cause before touching any code.",
+      "prompt": "skills/fix-problem.md"
+    },
+    {
+      "name": "debug-error",
+      "description": "NetSuite-specific error diagnosis: Execution Log analysis, governance profiling, SuiteQL field discovery.",
+      "prompt": "skills/debug-error.md"
+    },
+    {
+      "name": "review-code",
+      "description": "Full quality review against enterprise NetSuite standards. Returns scored report with Critical/Warning/Suggestion.",
+      "prompt": "skills/review-code.md"
+    },
+    {
+      "name": "review-governance",
+      "description": "Detailed governance consumption analysis. Identifies optimization opportunities per API call.",
+      "prompt": "skills/review-governance.md"
+    },
+    {
+      "name": "netsuite-ai-compliance",
+      "description": "Validates AI/ML features in NetSuite scripts comply with safety requirements: getRemainingFreeUsage, sanitize, validate, human-in-the-loop.",
+      "prompt": "skills/netsuite-ai-compliance.md"
+    }
+  ],
+  "agents": [
+    {
+      "name": "suitescript-architect",
+      "description": "Senior SuiteScript architect. Handles complex design decisions, architectural patterns, and system-level planning. Uses claude-opus-4-5 for maximum reasoning depth.",
+      "model": "claude-opus-4-5",
+      "prompt": "agents/suitescript-architect.md"
+    },
+    {
+      "name": "netsuite-planner",
+      "description": "Strategic planning specialist. Transforms vague requirements into structured implementation plans with clear tasks, estimates, and risk assessment.",
+      "model": "claude-opus-4-5",
+      "prompt": "agents/netsuite-planner.md"
+    },
+    {
+      "name": "ai-specialist",
+      "description": "AI/ML integration specialist for NetSuite. Handles Claude AI API integration, prompt engineering, safety compliance, and intelligent automation workflows.",
+      "model": "claude-opus-4-5",
+      "prompt": "agents/ai-specialist.md"
+    },
+    {
+      "name": "governance-optimizer",
+      "description": "NetSuite governance consumption optimizer. Analyzes scripts for API cost and recommends substitutions to reduce unit consumption.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/governance-optimizer.md"
+    },
+    {
+      "name": "search-specialist",
+      "description": "N/search and SuiteQL expert. Creates efficient searches and queries with proper field validation.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/search-specialist.md"
+    },
+    {
+      "name": "integration-engineer",
+      "description": "Integration specialist. Builds RESTlet endpoints, OAuth flows, external API clients, and webhook handlers.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/integration-engineer.md"
+    },
+    {
+      "name": "ui-builder",
+      "description": "UI specialist for NetSuite. Builds Suitelets, Client Scripts, portlets, and PDF templates.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/ui-builder.md"
+    },
+    {
+      "name": "netsuite-tester",
+      "description": "Testing specialist. Creates Jest test suites with complete N/* module mocks. Enforces TDD Red-Green-Refactor.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/netsuite-tester.md"
+    },
+    {
+      "name": "netsuite-reviewer",
+      "description": "Code reviewer against enterprise NetSuite standards. Returns scored report (0-10) with Critical/Warning/Suggestion items.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/netsuite-reviewer.md"
+    },
+    {
+      "name": "spec-reviewer",
+      "description": "Specification compliance reviewer. Verifies that implementation matches the original spec line-by-line. Used in subagent-driven-development.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/spec-reviewer.md"
+    },
+    {
+      "name": "quality-reviewer",
+      "description": "Production readiness reviewer. Checks 8 quality dimensions: correctness, governance, security, error handling, testability, maintainability, SAFE Guide, naming.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/quality-reviewer.md"
+    },
+    {
+      "name": "suiteapp-deployer",
+      "description": "Deployment specialist. Handles SuiteCloud SDK, SDF project structure, CI/CD pipelines, and Sandbox/Production deploy flows.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/suiteapp-deployer.md"
+    },
+    {
+      "name": "netsuite-debugger",
+      "description": "Debugging and monitoring specialist. Diagnoses errors from Execution Logs, identifies performance bottlenecks, and sets up monitoring.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/netsuite-debugger.md"
+    },
+    {
+      "name": "fix-problem-agent",
+      "description": "Surgical fix specialist. Applies minimum-blast-radius corrections. Analyzes root cause, proposes targeted fix, verifies no regression.",
+      "model": "claude-sonnet-4-5",
+      "prompt": "agents/fix-problem-agent.md"
+    }
+  ],
+  "slash_commands": [
+    {
+      "name": "brainstorm",
+      "description": "Start a Socratic design session for a new NetSuite feature. Claude asks questions BEFORE writing any code.",
+      "skill": "netsuite-brainstorming"
+    },
+    {
+      "name": "write-plan",
+      "description": "Transform the approved design into a detailed implementation plan with tasks, governance estimates, and deployment XML.",
+      "skill": "writing-plans"
+    },
+    {
+      "name": "execute-plan",
+      "description": "Execute the approved plan task-by-task in batches of 3 with checkpoints.",
+      "skill": "executing-plans"
+    },
+    {
+      "name": "verify-deploy",
+      "description": "Run the 7-point deployment readiness checklist. Required before saying the work is done.",
+      "skill": "verification-before-deploy"
+    },
+    {
+      "name": "debug",
+      "description": "Start systematic 4-phase debugging: Root Cause → Pattern Analysis → Hypothesis → Implementation.",
+      "skill": "systematic-debugging"
+    }
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude-plugin/hooks/session-start.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude-plugin/hooks/session-compact.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude-plugin/hooks/post-tool-use.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude-plugin/hooks/stop-hook.sh"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude-plugin/hooks/subagent-stop.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
